@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Semantic Search</title>
+</head>
+<body>
+
+<h2>🔍 Semantic Search</h2>
+
+<input id="query" type="text" placeholder="Enter your query..." size="40">
+<button onclick="search()">Search</button>
+
+<ul id="results"></ul>
+
+<script>
+async function search() {
+    const query = document.getElementById("query").value;
+
+    const res = await fetch("http://localhost:8000/search", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query})
+    });
+
+    const data = await res.json();
+
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    data.results.forEach(r => {
+        const li = document.createElement("li");
+        li.innerText = r.score.toFixed(3) + " - " + r.text;
+        results.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
